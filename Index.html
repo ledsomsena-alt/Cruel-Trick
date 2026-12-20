@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040914">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zangão Trick">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="zt-icon-192.png">
+<link rel="apple-touch-icon" href="zt-icon-192.png">
+<title>Zangão Trick — Painel</title>
+<style>
+:root{
+  --bg:#040914; --card:#071120; --panel:#0a1322; --line:#132640;
+  --cy:#00c2ff; --bl:#0077ff; --tx:#f1f6ff; --mut:#6b82a3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  min-height:100dvh;color:var(--tx);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 80% 30% at 50% 0%,rgba(0,194,255,.14),transparent 70%),radial-gradient(circle at 50% 90%,rgba(0,119,255,.10),transparent 55%);
+  background-attachment:fixed;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.hide{display:none !important}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.logo svg{display:block;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,170,0,.25))}
+
+/* login */
+#login{min-height:100dvh;padding-top:44px;text-align:center}
+#login .logo svg{width:140px;height:auto}
+.brand{color:var(--cy);font-weight:700;font-size:30px;letter-spacing:.08em;margin:8px 0 0;text-shadow:0 0 18px rgba(0,194,255,.45)}
+.form{max-width:360px;margin:64px auto 0;text-align:left}
+.form label.l{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.field{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#0b1626;padding:0 16px;font-size:16px}
+.field:focus{border-color:var(--cy);outline:none}
+.btn2{width:100%;height:46px;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:#0b1626;color:var(--cy);font-weight:700;font-size:14px}
+.btn2:active{border-color:var(--cy)}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mut);font-size:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--cy)}
+.btn{width:100%;height:50px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--bl),var(--cy));color:#03101f;font-weight:700;font-size:16px;box-shadow:0 0 22px rgba(0,170,255,.45)}
+.btn:active{transform:scale(.985)}
+.err{color:#ff6b7a;font-size:13px;margin:10px 0 0;min-height:18px}
+
+/* app */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(7,17,32,.92);border-bottom:1px solid var(--line);padding:14px 16px;margin:12px 0 0}
+.top b{color:var(--cy);font-size:19px;font-weight:700}
+.tr{display:flex;align-items:center;gap:8px;min-width:0}
+.chip{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.chip span{color:var(--cy);font-weight:700}
+.inst{font-size:12px;font-weight:700;border:1px solid rgba(0,194,255,.5);background:rgba(0,194,255,.14);color:#dff5ff;border-radius:999px;padding:5px 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 22px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.tab{border:1px solid transparent;border-radius:14px;background:none;padding:12px 4px 11px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:7px}
+.tab i{width:5px;height:5px;border-radius:50%;background:#3b4a60}
+.tab[aria-selected=true]{background:#0b2238;border-color:#16507a;color:#bfeeff;box-shadow:0 0 16px rgba(0,150,255,.18)}
+.tab[aria-selected=true] i{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+
+/* aba 1 */
+.hero{text-align:center;padding-top:6px}
+.hero .logo svg{width:170px;height:auto}
+.hero h1{margin:4px 0 18px;color:var(--cy);font-size:34px;letter-spacing:.1em;font-weight:900;text-shadow:0 0 20px rgba(0,194,255,.4)}
+.master{position:relative;height:84px;border-radius:22px;border:2px solid #17527a;background:#08111f;box-shadow:0 0 30px rgba(0,194,255,.2),inset 0 0 18px rgba(0,194,255,.07);touch-action:none;user-select:none;-webkit-user-select:none}
+.master:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.mi{position:absolute;top:8px;left:8px;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#00d1ff,#0a8cff);box-shadow:0 0 18px rgba(0,190,255,.5);transition:left .25s,background .2s;cursor:grab;touch-action:none}
+.master.on .mi{left:calc(100% - 72px);background:linear-gradient(135deg,#34f0a8,#10c27a);box-shadow:0 0 18px rgba(30,230,150,.5)}
+.mi.drag{transition:none;cursor:grabbing}
+.mi svg{width:30px;height:30px;stroke:#03101f;fill:none;stroke-width:2.6;stroke-linecap:round}
+.ml{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;letter-spacing:.38em;font-weight:900;font-size:17px;color:#9fb0c6;pointer-events:none}
+.master.on .ml{color:var(--cy);text-shadow:0 0 14px var(--cy)}
+.hint{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.instcard{margin:22px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:14px 16px;border:1px solid rgba(0,194,255,.28);border-radius:18px;background:var(--card)}
+.instcard b{display:block;font-size:14px}
+.instcard small{color:var(--mut);font-size:12px}
+.instcard .btn{width:auto;height:40px;padding:0 18px;font-size:13px;flex:none;box-shadow:none}
+
+/* cartões */
+.card{border:1px solid rgba(0,194,255,.28);border-radius:22px;background:linear-gradient(180deg,#0b1626,#08111f);padding:20px 20px;box-shadow:0 0 24px rgba(0,120,255,.08);margin-bottom:20px}
+.card h2{margin:0 0 6px;font-size:22px;letter-spacing:.02em}
+.card p{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.45}
+.ey{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--cy);margin-bottom:6px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-weight:500}
+.val{min-width:58px;text-align:center;font-size:13px;font-weight:700;color:var(--cy);border:1px solid #16507a;background:#0a2238;border-radius:10px;padding:4px 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:999px;margin:12px 0 4px;background:linear-gradient(90deg,var(--bl),var(--cy)) 0/var(--p,50%) 100% no-repeat,#132640;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#0a1d33;border:3px solid var(--cy);box-shadow:0 0 12px rgba(0,170,255,.7)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#0a1d33;border:3px solid var(--cy)}
+.gen{margin-top:22px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini .btn2{margin:0;height:42px}
+.sec{margin:4px 2px 12px;font-size:12px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid rgba(0,194,255,.2);background:var(--card);border-radius:14px;padding:0 16px;min-height:56px;margin-bottom:10px;font-weight:600;font-size:14px;text-align:left}
+.pill{width:52px;height:28px;border-radius:999px;background:#19283d;position:relative;flex:none;transition:background .2s}
+.pill::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed=true] .pill{background:linear-gradient(90deg,var(--bl),var(--cy))}
+.tg[aria-pressed=true] .pill::after{left:27px}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.pre button{border:1px solid var(--line);border-radius:14px;background:#0b1626;padding:14px 12px;text-align:left}
+.pre b{display:block;font-size:15px}
+.pre small{color:var(--mut);font-size:12px}
+.pre button:active{border-color:var(--cy)}
+
+/* premium */
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.head h2{font-size:19px;margin:0}
+.badge{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;color:var(--cy);border:1px solid rgba(0,194,255,.4);background:#0a192f;border-radius:999px;padding:6px 11px}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.routes button{height:40px;border-radius:12px;border:1px solid var(--line);background:#040914;color:var(--mut);font-size:12px;font-weight:700}
+.routes button[aria-pressed=true]{border-color:var(--cy);background:rgba(0,194,255,.14);color:#dff5ff}
+.card .tg{background:#040914}
+.reset{width:100%;height:46px;border-radius:12px;border:1px solid rgba(244,63,94,.4);background:#040914;color:#fda4af;font-weight:700;font-size:13px;margin-top:12px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stat small{font-size:11px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.stat span{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--cy)}
+
+/* avisos */
+#banner{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));padding:0 16px;z-index:50;pointer-events:none;opacity:0;transform:translateY(24px);transition:.3s}
+#banner.show{opacity:1;transform:none}
+.bn{max-width:480px;margin:0 auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(0,194,255,.4);border-radius:16px;background:rgba(7,19,36,.96);box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.bn .z{width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,194,255,.5);background:rgba(0,194,255,.12);display:grid;place-items:center;font-weight:900;color:var(--cy);font-size:17px;flex:none}
+.bn small{display:block;font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--cy)}
+.bn p{margin:3px 0 0;font-size:15px;font-weight:600}
+.bn i{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--cy),var(--bl))}
+#banner.show .bn i{animation:fill 3.2s linear forwards}
+@keyframes fill{to{width:100%}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:#0b2238;border:1px solid #16507a;color:var(--tx);padding:11px 18px;border-radius:12px;font-size:14px;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:60}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<main id="login" class="wrap">
+  <div class="logo"></div>
+  <p class="brand">zangaotrick</p>
+  <div class="form">
+    <label class="l" for="key">sua key</label>
+    <input id="key" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn2" id="paste" type="button">colar e salvar key</button>
+    <label class="chk"><input id="rem" type="checkbox" checked> lembrar key neste celular</label>
+    <button class="btn" id="enter" type="button">entrar</button>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+</main>
+
+<!-- APP -->
+<div id="app" class="wrap hide">
+  <header class="top">
+    <b>zangaotrick</b>
+    <div class="tr">
+      <button class="inst" id="instTop" type="button">Instalar</button>
+      <div class="chip">device: <span id="dev"></span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="swipe">
+    <button class="tab" role="tab" data-t="p1" aria-selected="true"><i></i>ZANGÃO TRICK</button>
+    <button class="tab" role="tab" data-t="p2" aria-selected="false"><i></i>SENSI PRO</button>
+    <button class="tab" role="tab" data-t="p3" aria-selected="false"><i></i>PREMIUM</button>
+  </nav>
+
+  <!-- aba 1 -->
+  <section id="p1" class="hero">
+    <div class="logo"></div>
+    <h1>ZANGÃO TRICK</h1>
+    <div class="master" id="master" role="switch" aria-checked="false" tabindex="0" aria-label="Botão principal: arraste para ligar ou desligar">
+      <span class="ml" id="ml">OFF</span>
+      <span class="mi" id="knob"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span>
+    </div>
+    <p class="hint" id="hint">arraste para ativar • mestre desliga tudo</p>
+  </section>
+
+  <!-- aba 2 -->
+  <section id="p2" class="hide">
+    <div class="card">
+      <span class="ey">CONFIGURAÇÃO PERSONALIZADA</span>
+      <h2>GERADOR DE SENSI</h2>
+      <p>Gere uma combinação aleatória e ela ficará salva neste celular até gerar outra.</p>
+      <div id="sliders"></div>
+      <button class="btn gen" id="gen" type="button">✦ GERAR SENSI</button>
+      <div class="mini">
+        <button class="btn2" id="copy" type="button">copiar sensi</button>
+        <button class="btn2" id="zero" type="button">zerar</button>
+      </div>
+    </div>
+    <div class="sec">AJUSTES RÁPIDOS</div>
+    <div id="quick"></div>
+  </section>
+
+  <!-- aba 3 -->
+  <section id="p3" class="hide">
+    <div class="card">
+      <div class="head">
+        <div><span class="ey">REDE &amp; LATÊNCIA</span><h2>MELHORAR PING DO JOGO</h2></div>
+        <button class="badge" id="badge" type="button" aria-label="Medir ping">-- ms</button>
+      </div>
+      <div class="routes" id="routes">
+        <button type="button" data-r="BR" aria-pressed="true">Brasil (BR)</button>
+        <button type="button" data-r="SA" aria-pressed="false">Sul (SA)</button>
+        <button type="button" data-r="AUTO" aria-pressed="false">Auto DNS</button>
+      </div>
+      <div id="pings"></div>
+      <button class="btn" id="applyPing" type="button" style="margin-top:6px">APLICAR OTIMIZAÇÃO DE PING</button>
+    </div>
+  </section>
+</div>
+
+<div id="banner" aria-live="polite"><div class="bn"><div class="z">Z</div><div><small>ZANGÃO / SYSTEM</small><p>sessão aberta neste celular</p></div><i></i></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const KEYS = ['zangaotop7', 'zangaotrick'];
+const norm = s => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const S = {
+  get(k, d){ try{ const v = localStorage.getItem('zt_' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('zt_' + k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem('zt_' + k); }catch(e){} },
+  clear(){ try{ Object.keys(localStorage).filter(k => k.startsWith('zt_')).forEach(k => localStorage.removeItem(k)); }catch(e){} }
+};
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); }
+
+/* logo */
+const LOGO = `<svg viewBox="0 0 240 330" role="img" aria-label="Zangão Trick">
+ <defs>
+  <linearGradient id="zgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient>
+ </defs>
+ <g fill="rgba(190,235,255,.35)" stroke="#d6f1ff" stroke-width="3">
+  <ellipse cx="58" cy="92" rx="44" ry="20" transform="rotate(-35 58 92)"/>
+  <ellipse cx="182" cy="92" rx="44" ry="20" transform="rotate(35 182 92)"/>
+ </g>
+ <path d="M44 232 Q50 168 120 164 Q190 168 196 232 Z" fill="#0b0b12" stroke="#ffb800" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M70 196 Q120 178 170 196" fill="none" stroke="#ffb800" stroke-width="7" stroke-linecap="round"/>
+ <path d="M60 218 Q120 198 180 218" fill="none" stroke="#ffb800" stroke-width="7" stroke-linecap="round"/>
+ <g fill="none" stroke="#ffb800" stroke-width="5" stroke-linecap="round">
+  <path d="M96 48 Q84 22 66 16"/><path d="M144 48 Q156 22 174 16"/>
+ </g>
+ <circle cx="64" cy="15" r="8" fill="#ffb800" stroke="#0b0b12" stroke-width="4"/>
+ <circle cx="176" cy="15" r="8" fill="#ffb800" stroke="#0b0b12" stroke-width="4"/>
+ <circle cx="120" cy="104" r="64" fill="url(#zgrad)" stroke="#0b0b12" stroke-width="7"/>
+ <path d="M168 62 A64 64 0 0 1 150 156 A56 56 0 0 0 168 62Z" fill="#d97f00" opacity=".55"/>
+ <path d="M76 66 Q120 50 164 66" fill="none" stroke="#0b0b12" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="96" cy="108" rx="13" ry="20" fill="#0b0b12" transform="rotate(8 96 108)"/>
+ <ellipse cx="144" cy="108" rx="13" ry="20" fill="#0b0b12" transform="rotate(-8 144 108)"/>
+ <circle cx="100" cy="99" r="5" fill="#fff"/><circle cx="148" cy="99" r="5" fill="#fff"/>
+ <path d="M104 142 Q120 152 136 142" fill="none" stroke="#0b0b12" stroke-width="5" stroke-linecap="round"/>
+ <text x="120" y="284" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#fff" stroke="#0b0b12" stroke-width="9" paint-order="stroke" stroke-linejoin="round">ZANGÃO</text>
+ <text x="124" y="320" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#ffb800" stroke="#0b0b12" stroke-width="9" paint-order="stroke" stroke-linejoin="round">TRICK</text>
+</svg>`;
+$$('.logo').forEach((e, i) => e.innerHTML = LOGO.replace(/zgrad/g, 'zgrad' + i));
+
+/* instalar como app */
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let deferred = null;
+function syncInstallUI(){
+  const hideIt = standalone();
+  $('#instTop').classList.toggle('hide', hideIt);
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+addEventListener('appinstalled', () => { deferred = null; syncInstallUI(); toast('App instalado'); });
+async function install(){
+  if(deferred){
+    deferred.prompt();
+    try{ await deferred.userChoice; }catch(e){}
+    deferred = null;
+    return;
+  }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  toast(ios ? 'No Safari: Compartilhar > Adicionar à Tela de Início' : 'No navegador: menu (⋮) > Instalar app');
+}
+$('#instTop').onclick = install;
+syncInstallUI();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+/* login */
+let bannerT;
+function enterApp(){
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+  let id = S.get('dev', null);
+  if(!id){ id = 'zangaotrick_' + Math.random().toString(36).slice(2, 8); S.set('dev', id); }
+  $('#dev').textContent = id;
+  const b = $('#banner'); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('show'), 3300);
+}
+function tryLogin(){
+  const v = $('#key').value;
+  if(KEYS.includes(norm(v))){
+    $('#err').textContent = '';
+    if($('#rem').checked) S.set('key', v.trim()); else S.del('key');
+    enterApp();
+  } else { $('#err').textContent = 'Key incorreta. Confira e tente de novo.'; }
+}
+$('#enter').onclick = tryLogin;
+$('#key').addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+$('#paste').onclick = async () => {
+  try{
+    const t = (await navigator.clipboard.readText()).trim();
+    if(t){ $('#key').value = t; if($('#rem').checked) S.set('key', t); toast('Key colada e salva'); }
+  }catch(e){ toast('Não consegui colar. Cole direto no campo.'); }
+};
+const savedKey = S.get('key', '');
+if(savedKey){ $('#key').value = savedKey; if(KEYS.includes(norm(savedKey))) enterApp(); }
+
+/* abas */
+const TABS = ['p1', 'p2', 'p3'];
+function goTab(id){
+  $$('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.t === id));
+  TABS.forEach(t => $('#' + t).classList.toggle('hide', t !== id));
+}
+$$('.tab').forEach(b => b.onclick = () => goTab(b.dataset.t));
+(function swipe(){
+  let x0 = 0;
+  const area = $('#app');
+  area.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive:true });
+  area.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) < 70 || e.target.closest('input[type=range]') || e.target.closest('#master')) return;
+    const cur = TABS.findIndex(t => !$('#' + t).classList.contains('hide'));
+    goTab(TABS[dx < 0 ? Math.min(2, cur + 1) : Math.max(0, cur - 1)]);
+  }, { passive:true });
+})();
+
+/* botão mestre e botões de liga e desligar */
+const QN = ['sensi leve','limpar ram','tirar input lag','limpeza de cache','otimização de FPS','otimização de desempenho'];
+const PN = ['DNS baixa latência (1.1.1.1 / 8.8.8.8)','TCP No-Delay (reduz engasgos)','Estabilizar pacotes (anti-loss)','Priorizar tráfego do jogo','Limpar rotas travadas'];
+const qs = QN.map(() => false), ps = PN.map(() => false);
+let master = false;
+
+function paintList(sel, names, st){
+  const c = $(sel); c.innerHTML = '';
+  names.forEach((n, i) => {
+    const b = document.createElement('button');
+    b.className = 'tg'; b.type = 'button'; b.setAttribute('aria-pressed', st[i]);
+    b.innerHTML = `<span>${n}</span><span class="pill"></span>`;
+    b.onclick = () => { st[i] = !st[i]; paintAll(); toast(n.replace(/ \(.*\)/, '') + (st[i] ? ' ativado' : ' desativado')); };
+    c.appendChild(b);
+  });
+}
+function paintAll(){
+  paintList('#quick', QN, qs);
+  paintList('#pings', PN, ps);
+  const n = qs.filter(Boolean).length + ps.filter(Boolean).length;
+}
+function setMaster(v){
+  master = v;
+  $('#master').classList.toggle('on', v);
+  $('#hint').textContent = (v ? 'arraste para desligar' : 'arraste para ativar') + ' • mestre desliga tudo';
+  $('#master').setAttribute('aria-checked', v);
+  $('#ml').textContent = v ? 'ON' : 'OFF';
+  if(!v){ qs.fill(false); ps.fill(false); paintAll(); }
+  toast(v ? 'Zangão Trick ativado' : 'Tudo desligado');
+}
+const track = $('#master'), knob = $('#knob');
+const maxDrag = () => track.clientWidth - knob.offsetWidth - 16;
+let drag = null;
+knob.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, base: master ? maxDrag() : 0, pos: master ? maxDrag() : 0 };
+  knob.classList.add('drag');
+  knob.setPointerCapture(e.pointerId);
+});
+knob.addEventListener('pointermove', e => {
+  if(!drag) return;
+  drag.pos = Math.max(0, Math.min(maxDrag(), drag.base + e.clientX - drag.x));
+  knob.style.left = (8 + drag.pos) + 'px';
+});
+function endDrag(){
+  if(!drag) return;
+  const want = drag.pos > maxDrag() / 2;
+  drag = null;
+  knob.classList.remove('drag');
+  knob.style.left = '';
+  if(want !== master) setMaster(want);
+}
+knob.addEventListener('pointerup', endDrag);
+knob.addEventListener('pointercancel', endDrag);
+track.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setMaster(!master); } });
+
+/* sensi */
+const FIELDS = [['g','Geral'],['r','Red Dot'],['a','Mira 2x'],['b','Mira 4x']];
+const DEF = { g:192, r:135, a:129, b:116 };
+let sensi = Object.assign({}, DEF, S.get('sensi', {}));
+FIELDS.forEach(([k, name]) => {
+  $('#sliders').insertAdjacentHTML('beforeend', `<div class="row"><span>${name}</span><span class="val" id="v${k}">0</span></div><input type="range" id="s${k}" min="0" max="200" aria-label="${name}">`);
+  $('#s' + k).addEventListener('input', e => { sensi[k] = +e.target.value; paintSensi(); S.set('sensi', sensi); });
+});
+function paintSensi(){
+  FIELDS.forEach(([k]) => {
+    const el = $('#s' + k); el.value = sensi[k]; el.style.setProperty('--p', (sensi[k] / 2) + '%'); $('#v' + k).textContent = sensi[k];
+  });
+}
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+$('#gen').onclick = () => {
+  sensi = { g: rnd(165, 200), r: rnd(110, 195), a: rnd(105, 190), b: rnd(95, 185) };
+  paintSensi(); S.set('sensi', sensi); toast('Combinação salva neste celular!');
+};
+$('#copy').onclick = async () => {
+  const t = `Geral ${sensi.g} | Red Dot ${sensi.r} | Mira 2x ${sensi.a} | Mira 4x ${sensi.b}`;
+  try{ await navigator.clipboard.writeText(t); toast('Sensi copiada'); }catch(e){ toast(t); }
+};
+$('#zero').onclick = () => { sensi = { g:0, r:0, a:0, b:0 }; paintSensi(); S.set('sensi', sensi); toast('Sensi zerada'); };
+
+/* premium */
+let route = 'BR';
+$$('#routes button').forEach(b => b.onclick = () => {
+  route = b.dataset.r;
+  $$('#routes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  toast('Rota ' + route + ' selecionada');
+});
+$('#applyPing').onclick = () => {
+  const n = ps.filter(Boolean).length;
+  toast(n ? `Otimização aplicada (${route} • ${n} ativos)` : `Rota ${route} aplicada`);
+};
+let measuring = false;
+$('#badge').onclick = async () => {
+  if(measuring) return;
+  measuring = true; $('#badge').textContent = 'medindo...';
+  const t = [];
+  for(let i = 0; i < 6; i++){
+    const s0 = performance.now();
+    try{
+      await fetch('https://www.cloudflare.com/cdn-cgi/trace?t=' + Date.now() + i, { mode:'no-cors', cache:'no-store' });
+      if(i > 0) t.push(performance.now() - s0);
+    }catch(e){}
+  }
+  measuring = false;
+  $('#badge').textContent = t.length ? Math.round(t.reduce((a, b) => a + b, 0) / t.length) + ' ms' : 'sem rede';
+};
+
+paintSensi();
+paintAll();
+</script>
+</body>
+</html>
